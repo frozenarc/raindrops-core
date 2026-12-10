@@ -1,5 +1,9 @@
 # RainDrops
 
+[![Maven Central: raindrops-core](https://img.shields.io/maven-central/v/org.frozenarc/raindrops-core?label=raindrops-core)](https://central.sonatype.com/artifact/org.frozenarc/raindrops-core)
+[![Maven Central: raindrops-adaptors](https://img.shields.io/maven-central/v/org.frozenarc/raindrops-adaptors?label=raindrops-adaptors)](https://central.sonatype.com/artifact/org.frozenarc/raindrops-adaptors)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+
 **Event choreography for plain Java. Declare what a step needs as method parameters, and RainDrops runs it once everything it needs has arrived. It does this exactly once per flow, with a transactional outbox, timeouts, and a way to rerun a failed step after you fix it.**
 
 ```java
@@ -167,7 +171,7 @@ interfaces. The Tutorial's [adaptor section](TUTORIAL.md#16-writing-your-own-ada
 
 ## What it takes
 
-The complete order-fulfilment system in `raindrops-example` has nine processors: three parallel checks, a four-event
+The complete order-fulfilment system in [raindrops-example](https://github.com/mananvpanchal/raindrops-example) has nine processors: three parallel checks, a four-event
 join, compensation, shipping, payment capture and customer notification, plus error reporting. Here is what you write
 to build it:
 
@@ -206,13 +210,13 @@ The core library depends only on `slf4j-api`.
 
 ---
 
-## Modules
+## Repositories
 
-| Module | Artifact | Contents |
+| Repository | Artifact | Contents |
 |---|---|---|
-| `raindrops-core` | `org.frozenarc:raindrops-core` | Annotations, engine, and the `EventStore`, `AMQPBroker` and `EventCodec` interfaces. Depends on `slf4j-api` only. |
-| `raindrops-adaptors` | `org.frozenarc:raindrops-adaptors` | `PostgreStore`, `RabbitMQBroker`, `JacksonEventCodec` |
-| `raindrops-example` | – | Order-fulfilment demo with nine failure scenarios, Docker Compose included |
+| [raindrops-core](https://github.com/frozenarc/raindrops-core) | `org.frozenarc:raindrops-core` | Annotations, engine, and the `EventStore`, `AMQPBroker` and `EventCodec` interfaces. Depends on `slf4j-api` only. |
+| [raindrops-adaptors](https://github.com/frozenarc/raindrops-adaptors) | `org.frozenarc:raindrops-adaptors` | `PostgreStore`, `RabbitMQBroker`, `JacksonEventCodec` |
+| [raindrops-example](https://github.com/mananvpanchal/raindrops-example) | – | Order-fulfilment demo with nine failure scenarios, Docker Compose included |
 
 ## Requirements
 
@@ -247,6 +251,8 @@ If you bring your own `EventStore` and `AMQPBroker`, depend on `raindrops-core` 
 ### Building from source
 
 ```bash
+git clone https://github.com/frozenarc/raindrops-core.git
+git clone https://github.com/frozenarc/raindrops-adaptors.git
 (cd raindrops-core     && mvn install)
 (cd raindrops-adaptors && mvn install)
 ```
@@ -256,8 +262,8 @@ If you bring your own `EventStore` and `AMQPBroker`, depend on `raindrops-core` 
 - **[QUICKSTART.md](QUICKSTART.md)**: a working three-processor join in about 10 minutes
 - **[TUTORIAL.md](TUTORIAL.md)**: an order-fulfilment system built step by step, covering fan-out, fan-in, compensation,
   timeouts, errors and rerun, dead letters, outbox recovery, testing and operations
-- **`raindrops-example/`**: the runnable version of the tutorial
+- **[raindrops-example](https://github.com/mananvpanchal/raindrops-example)**: the runnable version of the tutorial
 
 ## License
 
-Apache License 2.0. See `LICENSE` and `NOTICE` in each module.
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

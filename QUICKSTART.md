@@ -263,5 +263,5 @@ and bound to the event names in its `on` signature.
 
 - **[TUTORIAL.md](TUTORIAL.md)** covers compensation, chained joins, concurrency, error processors, dead letters,
   outbox recovery, testing and operations.
-- **`raindrops-example/`** is a complete order-fulfilment system with nine failure scenarios. Run it with
-  `cp .env.example .env && mvn package && docker compose up --build`.
+- **[raindrops-example](https://github.com/mananvpanchal/raindrops-example)** is a complete order-fulfilment system
+  with nine failure scenarios. Clone it, then run `cp .env.example .env && mvn package && docker compose up --build`.

@@ -1,6 +1,6 @@
 # RainDrops Tutorial: Building an Order-Fulfilment System
 
-This tutorial builds the system in `raindrops-example/` one concept at a time. By the end you'll have used every RainDrops
+This tutorial builds the system in [raindrops-example](https://github.com/mananvpanchal/raindrops-example) one concept at a time. By the end you'll have used every RainDrops
 feature: fan-out, fan-in joins, compensation, chained joins, concurrency limits, timeouts, error handling with rerun,
 dead letters, outbox recovery, observability, testing and shutdown.
 
@@ -803,6 +803,7 @@ Validated at startup. A violation throws from the `RainDrops` constructor.
 ## Run the full example
 
 ```bash
+git clone https://github.com/mananvpanchal/raindrops-example.git
 cd raindrops-example
 cp .env.example .env              # set the passwords
 mvn package                       # resolves raindrops-adaptors 0.1.0 from Maven Central
