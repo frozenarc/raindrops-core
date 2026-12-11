@@ -4,7 +4,7 @@
 [![Maven Central: raindrops-adaptors](https://img.shields.io/maven-central/v/org.frozenarc/raindrops-adaptors?label=raindrops-adaptors)](https://central.sonatype.com/artifact/org.frozenarc/raindrops-adaptors)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-**Event choreography for plain Java. Declare what a step needs as method parameters, and RainDrops runs it once everything it needs has arrived. It does this exactly once per flow, with a transactional outbox, timeouts, and a way to rerun a failed step after you fix it.**
+**Event choreography for plain Java, with declarative fan-in. Declare what a step needs as method parameters, and RainDrops runs it once everything it needs has arrived. It does this exactly once per flow, with a transactional outbox, timeouts, and a way to rerun a failed step after you fix it.**
 
 ```java
 @EventProcessor(name = "order_decider")
@@ -37,12 +37,12 @@ events of each flow in the `EventStore`, and calls `on` when the last missing on
 ## Why RainDrops
 
 In choreography, services react to each other's events and no central coordinator is involved. This keeps services
-decoupled. A reliable choreographed flow also has to handle joins, duplicates, lost publishes, slow steps, failed
+decoupled. A reliable choreographed flow also has to handle fan-in, duplicates, lost publishes, slow steps, failed
 steps and tracing. RainDrops handles all of them for you, and each one takes very little code:
 
 | A reliable flow needs | RainDrops gives you | Your effort |
 |---|---|---|
-| A step that waits for results from several upstream steps (fan-in) | **Declarative joins**: `on` runs once, after every event it lists has arrived, in any order | List the events as `on(...)` parameters |
+| A step that waits for results from several upstream steps (fan-in) | **Declarative fan-in**: `on` runs once, after every event it lists has arrived, in any order | List the events as `on(...)` parameters |
 | Events that are never lost between the store and the broker | **A built-in outbox**: each event is stored, then sent, then marked sent; `resendUnsent` sends it again under its original id | Return events from `on`; call `resendUnsent` on a schedule |
 | No double processing under at-least-once delivery | **Per-group dedup**: one copy of each event name per flow and processor, and each processor runs at most once per flow | None |
 | Flows that keep moving when a dependency hangs | **Declared timeouts** with an optional fallback that emits a substitute result | `timeout = 10` on the annotation, plus a `timeout(...)` method |
@@ -53,10 +53,10 @@ steps and tracing. RainDrops handles all of them for you, and each one takes ver
 
 ## Key features
 
-### Joins are declared by the method signature
+### Declarative fan-in: the method signature is the join
 - `on(A a, B b, C c)` runs **once per correlation id**, after `a`, `b` and `c` have all arrived, **in any order**.
 - A single-parameter `on(A a)` is a plain event handler. Both kinds use the same model.
-- Join state is kept in the `EventStore`, which serializes updates to each group. When several replicas of the same
+- Fan-in state is kept in the `EventStore`, which serializes updates to each group. When several replicas of the same
   service compete for a queue, exactly one of them runs the group.
 
 ### The topology comes from the code
@@ -260,7 +260,7 @@ git clone https://github.com/frozenarc/raindrops-adaptors.git
 ## Documentation
 
 - **[QUICKSTART.md](QUICKSTART.md)**: a working three-processor join in about 10 minutes
-- **[TUTORIAL.md](TUTORIAL.md)**: an order-fulfilment system built step by step, covering fan-out, fan-in, compensation,
+- **[TUTORIAL.md](TUTORIAL.md)**: an order-fulfilment system built step by step, covering fan-out, declarative fan-in, compensation,
   timeouts, errors and rerun, dead letters, outbox recovery, testing and operations
 - **[raindrops-example](https://github.com/mananvpanchal/raindrops-example)**: the runnable version of the tutorial
 

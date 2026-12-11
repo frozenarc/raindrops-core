@@ -4,7 +4,7 @@ In about 10 minutes you'll build a loan-approval flow:
 
 ```
                       ┌──► credit_scorer ───(credit_scored)────┐
-loan_applied ─────────┤                                        ├──► loan_decider (join of 3 events)
+loan_applied ─────────┤                                        ├──► loan_decider (fan-in of 3 events)
                       ├──► income_verifier ─(income_verified)──┤
                       └────────────────────────────────────────┘
 ```
@@ -120,7 +120,7 @@ public class IncomeVerifier {
 }
 ```
 
-The join. It runs **once per application**, after all three events have arrived, in any order:
+The fan-in step. It runs **once per application**, after all three events have arrived, in any order:
 
 ```java
 package loans.processor;

@@ -1,7 +1,7 @@
 # RainDrops Tutorial: Building an Order-Fulfilment System
 
 This tutorial builds the system in [raindrops-example](https://github.com/mananvpanchal/raindrops-example) one concept at a time. By the end you'll have used every RainDrops
-feature: fan-out, fan-in joins, compensation, chained joins, concurrency limits, timeouts, error handling with rerun,
+feature: fan-out, declarative fan-in, compensation, chained joins, concurrency limits, timeouts, error handling with rerun,
 dead letters, outbox recovery, observability, testing and shutdown.
 
 Do the [Quickstart](QUICKSTART.md) first if you haven't seen RainDrops code yet.
@@ -13,7 +13,7 @@ Do the [Quickstart](QUICKSTART.md) first if you haven't seen RainDrops code yet.
 1. [The mental model](#1-the-mental-model)
 2. [Events](#2-events)
 3. [Fan-out: three checks in parallel](#3-fan-out-three-checks-in-parallel)
-4. [Fan-in: the join](#4-fan-in-the-join)
+4. [Declarative fan-in](#4-declarative-fan-in)
 5. [Compensation](#5-compensation)
 6. [Chained joins](#6-chained-joins)
 7. [Wiring the application](#7-wiring-the-application)
@@ -184,9 +184,9 @@ public class FraudChecker {
 
 ---
 
-## 4. Fan-in: the join
+## 4. Declarative fan-in
 
-This is the core feature of RainDrops:
+This is the core feature of RainDrops, declarative fan-in: a step that waits for several events, declared by its method signature:
 
 ```java
 @EventProcessor(name = "order_decider")
@@ -269,7 +269,7 @@ event. Downstream processors shouldn't have to work out what the state was.
 ## 6. Chained joins
 
 Joins compose. You capture the payment only after shipping, and notify the customer only after both shipping and capture.
-The `OrderConfirmed` emitted by the join in [section 4](#4-fan-in-the-join) feeds the next joins:
+The `OrderConfirmed` emitted by the join in [section 4](#4-declarative-fan-in) feeds the next joins:
 
 ```
 order_decider     (OrderPlaced + StockReserved + PaymentAuthorized + FraudChecked) ──► OrderConfirmed
